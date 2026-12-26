@@ -45,6 +45,9 @@ struct FluidApp: App {
                 }
                 .keyboardShortcut("f", modifiers: .command)
             }
+            CommandGroup(replacing: .appTermination) {
+                QuitCommand()
+            }
         }
     }
 
@@ -56,5 +59,38 @@ struct FluidApp: App {
                 // The DEBUG C2 autorun branch returns Color.clear before this view is evaluated.
                 .environmentObject(AppServices.shared)
         }
+    }
+}
+
+/// Only the menu command changes: logout, updates and restarts still need terminate to quit.
+private struct QuitCommand: View {
+    @ObservedObject private var settings = SettingsStore.shared
+
+    var body: some View {
+        Button(self.settings.commandQClosesWindow ? "Close to Menu Bar" : "Quit FluidVoice") {
+            if self.settings.commandQClosesWindow {
+                self.closeMainWindow()
+            } else {
+                NSApp.terminate(nil)
+            }
+        }
+        .keyboardShortcut("q", modifiers: .command)
+    }
+
+    /// macOS keeps focus on a menu bar app after its last window closes, so hand it to the window below.
+    private func closeMainWindow() {
+        guard let window = NSApp.mainWindow else { return }
+        let closedNumber = window.windowNumber
+        window.performClose(nil)
+        // An open sheet can refuse the close.
+        guard !window.isVisible else { return }
+
+        let windows = CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID) as? [[String: Any]] ?? []
+        let below = windows.first {
+            $0[kCGWindowLayer as String] as? Int == 0 && $0[kCGWindowNumber as String] as? Int != closedNumber
+        }
+        guard let pid = below?[kCGWindowOwnerPID as String] as? pid_t else { return }
+        // Does nothing when the window below is another FluidVoice window.
+        TypingService.activateAppForRecovery(pid: pid)
     }
 }

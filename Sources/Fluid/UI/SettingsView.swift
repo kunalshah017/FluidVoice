@@ -2392,6 +2392,16 @@ private extension SettingsView {
                 )
                 .settingsSearchTarget(.dockVisibility)
 
+                self.switchRow(
+                    title: "Cmd+Q closes the window",
+                    description: "Keep FluidVoice running so dictation still works. To quit, choose Quit Fluid Voice in the menu bar.",
+                    isOn: Binding(
+                        get: { SettingsStore.shared.commandQClosesWindow },
+                        set: { SettingsStore.shared.commandQClosesWindow = $0 }
+                    )
+                )
+                .settingsSearchTarget(.commandQClosesWindow)
+
                 FluidSettingsRow(title: "Accent Color", description: "Changes the color of highlights and controls.") {
                     self.accentColorSwatches
                 }

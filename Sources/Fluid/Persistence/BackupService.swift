@@ -59,6 +59,7 @@ struct SettingsBackupPayload: Codable, Equatable {
     let showThinkingTokens: Bool
     let hideFromDockAndAppSwitcher: Bool
     let showMainWindowAtLoginLaunch: Bool?
+    var commandQClosesWindow: Bool? = nil
     let accentColorOption: SettingsStore.AccentColorOption
     var customAccentColorHex: String? = nil
     var seasonalThemeEnabled: Bool? = nil

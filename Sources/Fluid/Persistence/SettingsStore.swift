@@ -1530,6 +1530,15 @@ final class SettingsStore: ObservableObject {
         }
     }
 
+    /// Cmd+Q closes the main window and keeps dictation running (default: OFF).
+    var commandQClosesWindow: Bool {
+        get { self.defaults.bool(forKey: Keys.commandQClosesWindow) }
+        set {
+            objectWillChange.send()
+            self.defaults.set(newValue, forKey: Keys.commandQClosesWindow)
+        }
+    }
+
     /// Label speakers ("Speaker 1", "Speaker 2") in file transcriptions (default: OFF).
     var fileTranscriptionSpeakerLabelsEnabled: Bool {
         get { self.defaults.bool(forKey: Keys.fileTranscriptionSpeakerLabelsEnabled) }
@@ -3905,6 +3914,7 @@ final class SettingsStore: ObservableObject {
             showThinkingTokens: self.showThinkingTokens,
             hideFromDockAndAppSwitcher: self.hideFromDockAndAppSwitcher,
             showMainWindowAtLoginLaunch: self.showMainWindowAtLoginLaunch,
+            commandQClosesWindow: self.commandQClosesWindow,
             accentColorOption: self.accentColorOption,
             customAccentColorHex: self.customAccentColorHex,
             seasonalThemeEnabled: self.seasonalThemeEnabled,
@@ -4083,6 +4093,9 @@ final class SettingsStore: ObservableObject {
         self.showThinkingTokens = payload.showThinkingTokens
         self.hideFromDockAndAppSwitcher = payload.hideFromDockAndAppSwitcher
         self.showMainWindowAtLoginLaunch = payload.showMainWindowAtLoginLaunch ?? true
+        if let commandQClosesWindow = payload.commandQClosesWindow {
+            self.commandQClosesWindow = commandQClosesWindow
+        }
         self.accentColorOption = payload.accentColorOption
         self.customAccentColorHex = payload.customAccentColorHex
         if let seasonalThemeEnabled = payload.seasonalThemeEnabled {
@@ -6322,6 +6335,7 @@ private extension SettingsStore {
     enum Keys {
         static let enableAIProcessing = "EnableAIProcessing"
         static let showMainWindowAtLoginLaunch = "ShowMainWindowAtLoginLaunch"
+        static let commandQClosesWindow = "CommandQClosesWindow"
         static let fileTranscriptionSpeakerLabelsEnabled = "FileTranscriptionSpeakerLabelsEnabled"
         static let fileTranscriptionExpectedSpeakerCount = "FileTranscriptionExpectedSpeakerCount"
         static let dictationPromptOff = "DictationPromptOff"

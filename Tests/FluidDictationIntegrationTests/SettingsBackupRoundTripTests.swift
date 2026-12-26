@@ -160,6 +160,29 @@ final class SettingsBackupRoundTripTests: XCTestCase {
         }
     }
 
+    func testCommandQClosesWindowRoundTripsAndOlderBackupsKeepTheCurrentChoice() throws {
+        try self.withSavedDefaults {
+            let settings = SettingsStore.shared
+            settings.commandQClosesWindow = true
+            let encoded = try JSONEncoder().encode(settings.makeBackupPayload())
+
+            settings.commandQClosesWindow = false
+            try settings.restore(
+                from: JSONDecoder().decode(SettingsBackupPayload.self, from: encoded),
+                promptProfiles: settings.dictationPromptProfiles,
+                appPromptBindings: []
+            )
+            XCTAssertTrue(settings.commandQClosesWindow)
+
+            try settings.restore(
+                from: self.payload(removing: ["commandQClosesWindow"]),
+                promptProfiles: settings.dictationPromptProfiles,
+                appPromptBindings: []
+            )
+            XCTAssertTrue(settings.commandQClosesWindow)
+        }
+    }
+
     func testCustomAccentColorRoundTripsAndPresetClearsIt() throws {
         try self.withSavedDefaults {
             let settings = SettingsStore.shared

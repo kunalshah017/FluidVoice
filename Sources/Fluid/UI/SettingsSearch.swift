@@ -17,6 +17,7 @@ enum SettingsSearchTarget: Hashable {
     case launchAtStartup
     case showWindowAtLogin
     case dockVisibility
+    case commandQClosesWindow
     case accentColor
     case snowfall
     case summerSun
@@ -87,6 +88,7 @@ enum SettingsSearchTarget: Hashable {
              .launchAtStartup,
              .showWindowAtLogin,
              .dockVisibility,
+             .commandQClosesWindow,
              .accentColor,
              .snowfall,
              .summerSun,
@@ -267,6 +269,11 @@ enum SettingsSearchIndex {
             target: .dockVisibility,
             title: "Hide from Dock & App Switcher",
             terms: ["menu bar only", "dock icon command tab cmd tab app switcher"]
+        ),
+        .init(
+            target: .commandQClosesWindow,
+            title: "Cmd+Q closes the window",
+            terms: ["command q quit keep running background menu bar"]
         ),
         .init(target: .accentColor, title: "Accent Color", terms: ["appearance theme tint colour preset custom wheel picker"]),
         .init(target: .snowfall, title: "Snowfall", terms: ["appearance snow winter holiday background animation"]),

@@ -212,6 +212,7 @@ final class SettingsNavigationStateTests: XCTestCase {
         XCTAssertEqual(SettingsSearchIndex.results(for: "Primary Dictation Shortcuts").first?.section, .shortcuts)
         XCTAssertEqual(SettingsSearchIndex.results(for: "Copy to Clipboard").first?.section, .dictation)
         XCTAssertEqual(SettingsSearchTarget.commandModeShortcut.section, .shortcuts)
+        XCTAssertEqual(SettingsSearchIndex.results(for: "Cmd+Q closes the window").first?.section, .general)
         var state = SettingsNavigationState()
         state.present(.shortcuts, returningTo: .models)
         XCTAssertTrue(state.isLeaving(.shortcuts, for: .dictation))
